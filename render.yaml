@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: proptracker-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        sync: false          # lo pegas tú desde Neon
+      - key: JWT_SECRET
+        generateValue: true  # Render genera uno seguro automáticamente
+      - key: FRONTEND_URL
+        sync: false          # lo pegas tú desde Vercel
